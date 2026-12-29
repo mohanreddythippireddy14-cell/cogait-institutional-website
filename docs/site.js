@@ -42,8 +42,8 @@ function carousel(){
   const summary = get('.hero p');
   const slides = [
     [title.innerHTML,summary.textContent,photo.src,photo.alt],
-    ['What did the student<br>mean by “it stops”?', 'See how a lecturer can use a student’s first attempt to decide which question to ask next.', '/assets/lecturer.webp', 'A lecturer gestures to a group of students by a classroom window.'],
-    ['What should the next<br>lesson cover?', 'Start with a single assignment and see where students asked for help across the class.', '/assets/student.webp', 'Students taking notes together in a lecture hall.']
+    ['What did the student<br>mean by “it stops”?', 'See how a lecturer can use a student’s first attempt to decide which question to ask next.', '/repo1/assets/lecturer.webp', 'A lecturer gestures to a group of students by a classroom window.'],
+    ['What should the next<br>lesson cover?', 'Start with a single assignment and see where students asked for help across the class.', '/repo1/assets/student.webp', 'Students taking notes together in a lecture hall.']
   ];
   let active = 0;
   function select(i){
@@ -212,7 +212,7 @@ if (new URLSearchParams(location.search).get('review') === '1') {
     ['institutions', 'Institutions'], ['research', 'Research'], ['pilots', 'Pilots'],
     ['about', 'About'], ['media', 'Media'], ['contact', 'Contact']
   ];
-  const current=order.findIndex(([path])=>path===location.pathname.split('/')[1]);
+  const current=order.findIndex(([path])=>path===location.pathname.split('/')[2]);
   if(current!==-1){
     const bar=document.createElement('aside');
     bar.className='review';
@@ -220,7 +220,7 @@ if (new URLSearchParams(location.search).get('review') === '1') {
     const reviewLink=(index,label)=>{
       const path=order[index][0];
       const link=document.createElement('a');
-      link.href=(path?'/'+path+'/':'/')+'?review=1';
+      link.href='/repo1'+(path?'/'+path+'/':'/')+'?review=1';
       link.textContent=label;
       return link;
     };
