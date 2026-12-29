@@ -4,11 +4,11 @@ This repository contains the standalone institutional website. Run these command
 
 ## Local preview
 
-The built pages are in `dist/`. Serve that directory at the root of a local web server because links and asset paths start with `/`.
+The built pages are in `docs/`. GitHub Pages publishes `main/docs`. After editing the source, run `node build.mjs` and commit the generated pages together with your changes.
 
 ```sh
 node build.mjs
-python -m http.server 8080 --directory dist
+python -m http.server 8080 --directory docs
 ```
 
 Open http://localhost:8080/ to review the site. The query string `?review=1` enables page-by-page review.
@@ -16,13 +16,13 @@ Open http://localhost:8080/ to review the site. The query string `?review=1` ena
 ## Editing
 
 - Edit page copy in `pages.json` and shared markup in `build.mjs`.
-- Edit the shared styles and browser behavior in `dist/site.css` and `dist/site.js`.
+- Edit the shared styles and browser behavior in `docs/site.css` and `docs/site.js`.
 - Edit device narration and captions in `walkthrough.json`. Run `node build.mjs` to refresh HTML and the subtitle track.
-- Photo sources are in `photo-credits.json`. The DM Sans license is in `dist/assets/`.
+- Photo sources are in `photo-credits.json`. The DM Sans license is in `docs/assets/`.
 
 ## Walkthrough video
 
-The media page plays `dist/assets/CogAIt-walkthrough.mp4`. If the file is missing or you want to regenerate the 80-second video and its poster, install FFmpeg with libx264 and AAC support, then run the following with Python 3 in a virtual environment.
+The media page plays `docs/assets/CogAIt-walkthrough.mp4`. If the file is missing or you want to regenerate the 80-second video and its poster, install FFmpeg with libx264 and AAC support, then run the following with Python 3 in a virtual environment.
 
 ```sh
 python -m pip install Pillow numpy fonttools

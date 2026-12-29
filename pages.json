@@ -100,9 +100,9 @@
     ]
   },
   "demo": {
-    "label": "Classroom demo",
-    "title": "One question, two perspectives",
-    "intro": "This illustrated walkthrough follows a student and a lecturer through the same physics assignment. The interactive classroom simulator is planned for a future release.",
+    "label": "Interactive experiences",
+    "title": "Where does human judgment matter?",
+    "intro": "Try a classroom simulation or take charge of a decision about scholarships or public safety. Each experience asks you to check what the AI suggests.",
     "image": "student",
     "sections": [
       {

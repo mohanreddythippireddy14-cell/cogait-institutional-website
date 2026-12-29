@@ -1,7 +1,7 @@
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 
 const pages = JSON.parse(readFileSync('pages.json','utf8'));
-const email = '';
+const email = 'iib2025042@iiita.ac.in';
 const subject = 'Discuss an institutional pilot';
 const draft = 'Hello CogAIt team,\n\nI would like to discuss a classroom pilot at our institution.\n\nInstitution and department: \nSubject and class size: \nWhat we would like to learn from the trial: \n\nCould we arrange a conversation to agree on scope and goals?\n\nThank you,';
 const mailLink = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft);
@@ -35,7 +35,7 @@ function header(current){
       <button type="button" aria-controls="audience" aria-expanded="false" class="${current in routes?'active':''}">Who it’s for ${icon('down')}</button>
       <div id="audience" hidden>${Object.entries(routes).map(([slug,label])=>link(slug,label,current)).join('')}</div>
     </div>
-    ${link('research','Research',current)}${link('about','About',current)}
+    ${link('demo','Explore',current)}${link('research','Research',current)}${link('about','About',current)}
   </nav>
   <a class="button top-cta" href="/contact/">${icon('mail')}Contact us</a>
   <button class="toggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">${icon('menu')}</button>
@@ -44,13 +44,17 @@ function header(current){
 const footer = `<footer><div class="wrap foot">
   <div>${brand}<p>Human–AI collaboration in education</p></div>
   <div><strong>CogAIt</strong><a href="/vision/">Vision</a><a href="/about/">About</a><a href="/media/">Media</a></div>
-  <div><strong>Classroom</strong><a href="/how-it-works/">How it works</a><a href="/demo/">Demo overview</a><a href="/research/">Research</a></div>
+  <div><strong>Classroom</strong><a href="/how-it-works/">How it works</a><a href="/demo/">Interactive experiences</a><a href="/research/">Research</a></div>
   <div><strong>Who it’s for</strong><a href="/students/">Students</a><a href="/lecturers/">Lecturers</a><a href="/institutions/">Institutions</a></div>
-  <div><strong>Get in touch</strong><a href="/pilots/">Institutional pilots</a><a href="/contact/">Contact &amp; FAQ</a></div>
+  <div><strong>Get in touch</strong><a href="/pilots/">Institutional pilots</a><a href="/contact/">Contact &amp; FAQ</a><a href="mailto:${email}">${email}</a></div>
   </div></footer>`;
 const callout = `<section class="callout"><div class="wrap"><div><h2>Bring one assignment from your class.</h2>
   <p>We’ll work with your teaching team to choose a batch, agree on a timetable and decide what to look for in students’ work.</p></div>${pilot}</div></section>`;
 const storyLink = `<a class="story-link" href="/media/#story">${icon('play')}<span>Watch the walkthrough <small>1:20</small></span></a>`;
+const experiences = `<section class="experiences" aria-label="Interactive experiences"><div class="experience-grid"><a href="https://mohanreddythippireddy14-cell.github.io/cogait-classroom-simulator/"><h3>Classroom Simulator <span aria-hidden="true">↗</span></h3><p>Set an assignment as a teacher, solve it as a student and compare the reasoning behind different answers.</p></a>
+<a href="https://mohanreddythippireddy14-cell.github.io/cogait-from-teaching-to-thinking/"><h3>From Teaching to Thinking <span aria-hidden="true">↗</span></h3><p>Follow a physics lesson through 20 short chapters. Try a hint and see what changes when you work on your own.</p></a>
+<a href="https://mohanreddythippireddy14-cell.github.io/mind-and-machine/"><h3>Mind &amp; Machine <span aria-hidden="true">↗</span></h3><p>A scholarship portal has passed its own tests. Decide what evidence you need before approving its launch.</p></a>
+<a href="https://mohanreddythippireddy14-cell.github.io/who-is-really-in-control/"><h3>Who Is Really in Control? <span aria-hidden="true">↗</span></h3><p>Direct buses through a flood. Check the AI’s route against river readings before you send anyone across.</p></a></div></section>`;
 const home = `<section class="hero" aria-label="CogAIt perspectives" aria-roledescription="carousel">
   <img class="scene" src="/assets/discussion.webp" fetchpriority="high" alt="Students leaning over their notes and talking in a lecture hall.">
   <div class="shade"></div>
@@ -75,6 +79,7 @@ const home = `<section class="hero" aria-label="CogAIt perspectives" aria-rolede
     </div>
   </div>
 </section>
+<section class="wrap space"><h2>Explore CogAIt</h2>${experiences}</section>
 <section id="classroom" class="wrap split space classroom">
     <img src="/assets/student.webp" alt="Two students taking notes during a lecture." loading="lazy">
     <div><span class="eyebrow">Inside a CogAIt classroom</span><h2>“The ball stops at the top.”</h2>
@@ -122,19 +127,20 @@ const story = `<section class="wrap" id="story" aria-labelledby="walkthrough-tit
   </details>
 </section>`;
 const stamp = s => '00:'+time(s).padStart(5,'0')+'.000';
-writeFileSync('dist/assets/walkthrough.vtt','WEBVTT\n\n'+chapters.map(([,script],i)=>
+writeFileSync('docs/assets/walkthrough.vtt','WEBVTT\n\n'+chapters.map(([,script],i)=>
   stamp(8*i)+' --> '+stamp(8*i+8)+'\n'+script+'\n').join('\n'));
 const widgets={'how-it-works':'cycle',research:'research',contact:'faq'};
 function inside(slug, page){
   if(slug==='media') return story + callout;
   const parts = page.sections.map(s=>`<article><h2>${s.title}</h2><p>${s.body}</p></article>`).join('');
-  const extra = {research:'<div id="research-lab"></div>', 'how-it-works':'<div id="cycle"></div><a class="text-link" href="/demo/">See the demo overview</a>',contact:enquiry+'<div id="questions"></div>', pilots:enquiry, demo:'<section id="demo-mount" aria-label="Classroom walkthrough"><a class="button" href="/how-it-works/#cycle">Explore the illustrated example</a></section>'}[slug] || '';
+  const extra = {research:'<div id="research-lab"></div>', 'how-it-works':'<div id="cycle"></div><a class="text-link" href="/demo/">Explore all four experiences</a>',contact:enquiry+'<div id="questions"></div>', pilots:enquiry, demo:experiences}[slug] || '';
   return `<section class="inner-head"><div class="wrap split">
     <div><span class="eyebrow">${page.label}</span><h1>${page.title}</h1><p>${page.intro}</p></div>
     <img src="/assets/${page.image}.webp" class="${page.image}" alt="">
   </div></section>
   <div class="wrap body-content">${extra}<div class="entries">${parts}</div>
-  ${slug==='students'?'<a class="button" href="/demo/">Explore the demo overview</a>':''}
+  ${slug==='lecturers'?'<a class="button" href="https://mohanreddythippireddy14-cell.github.io/cogait-classroom-simulator/">Try the classroom simulator</a>':''}
+  ${slug==='students'?'<a class="button" href="/demo/">Explore the experiences</a>':''}
   ${slug==='about'?'<a class="button" href="/vision/">Read our vision</a>':''}
   ${slug==='vision'?'<a class="button" href="/how-it-works/">See how it works</a>':''}
   ${slug==='institutions'?'<a class="button" href="/pilots/">Plan a pilot</a>':''}</div>
@@ -151,9 +157,11 @@ function render(slug,title,description,body){
 <script src="/site.js" defer></script>
 ${feature?`<link rel="stylesheet" href="/${feature}.css"><script src="/${feature}.js" defer></script>`:''}
 </head><body>${header(slug)}<main id="main">${body}</main>${footer}</body></html>`;
-  const dir = slug==='404'?'dist':'dist/'+slug;
+  const dir = slug==='404'?'docs':'docs/'+slug;
   mkdirSync(dir,{recursive:true});
-  writeFileSync(dir+(slug==='404'?'/404.html':'/index.html'),html);
+  // Keep local previews and project Pages URLs portable at either depth.
+  const base = slug==='404' ? '/cogait-institutional-website/' : slug ? '../' : './';
+  writeFileSync(dir+(slug==='404'?'/404.html':'/index.html'),html.replace(/^[ \t]+$/gm, '').replace(/(href|src|poster)="\/(?!\/)/g, '$1="'+base));
 }
 render('', 'Thinking with AI', 'Explore how CogAIt connects student reasoning, AI guidance and lecturer follow-up in the classroom.',home);
 for(const [slug,page] of Object.entries(pages))render(slug,page.label,page.intro,inside(slug,page));

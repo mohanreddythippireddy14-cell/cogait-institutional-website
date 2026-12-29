@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from fontTools.ttLib import TTFont
 import subprocess, sys, shutil
 src=Path(__file__).resolve().parent
-assets=src.parent/'dist'/'assets'
+assets=src.parent/'docs'/'assets'
 with TemporaryDirectory() as tmp:
     work=Path(tmp)
     (work/'assets').symlink_to(assets, target_is_directory=True)
