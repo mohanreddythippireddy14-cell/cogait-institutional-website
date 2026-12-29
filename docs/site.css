@@ -1,5 +1,5 @@
-@font-face{font-family:DM;src:url(/repo1/assets/sans.woff) format('woff');font-display:swap}
-@font-face{font-family:DM;src:url(/repo1/assets/bold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(/cogait-institutional-website/assets/sans.woff) format('woff');font-display:swap}
+@font-face{font-family:DM;src:url(/cogait-institutional-website/assets/bold.woff) format('woff');font-weight:700;font-display:swap}
 :root{--ink:#101932;--purple:#5b44db;--muted:#515b71;--line:#e1e3ef;--bar:82px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 18px)}
@@ -246,7 +246,7 @@ header.scrolled {box-shadow:0 4px 24px #17174811}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   body.pointer-on,body.pointer-on :is(a,button,summary,[role=button],label[for]) {
-    cursor:url('/repo1/assets/pointer.svg') 6 6, auto;
+    cursor:url('/cogait-institutional-website/assets/pointer.svg') 6 6, auto;
   }
   .halo {
     --shine:#8762ff;
